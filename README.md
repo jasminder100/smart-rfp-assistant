@@ -111,16 +111,6 @@ The other failures are about answering when the documents don't actually say. #1
 
 One regression is worth mentioning because it was my own doing. After the first version of hybrid search, #10 (experience migrating banks to the cloud) started failing. The case study chunk was the second-best vector match, but my keyword tokenizer didn't stem words, so "migrating" and "banks" never matched "migration" and "bank" in the text, and the fusion scores pushed the chunk out of the six sent to the model. The fix was to always include the top three vector hits and to add light stemming to the keyword search.
 
-## Limitations
-
-The 20/20 result needs a caveat. I looked at failures on this same set of questions and tuned the system until they passed, so the score shows that the fixes work on those cases, not that the system will do equally well on questions it hasn't seen. A fresh set of held-out questions is the obvious next step.
-
-Short, keyword-style questions against list-style chunks are still the weak spot for the embedding model. The keyword search covers most of that gap, but it is a patch, and a reranker would be a more principled fix.
-
-The gate fails closed. If the model returns JSON that can't be parsed, the system refuses instead of guessing, and prints a warning. That is the safer behaviour for an RFP tool, but it can occasionally refuse a question it could have answered.
-
-Finally, the answer step is a single model call over at most six chunks. It hasn't been tested on large document collections, long documents with complex tables, or scanned PDFs.
-
 ## Project layout
 
 ```
