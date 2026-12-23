@@ -24,8 +24,6 @@ Third, the answer is cited. Only files that are actually named in the answer are
 
 Real RFPs usually arrive as a spreadsheet with dozens of questions. The **Fill a questionnaire** tab answers the whole sheet in one go.
 
-![Fill a questionnaire tab](docs/fill-tab.png)
-
 **How to use it**
 
 1. Open the **Fill a questionnaire** tab.
